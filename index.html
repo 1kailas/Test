@@ -1,11 +1,388 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morrow Supply — Minimalist Objects for Quiet Work</title>
+  <meta name="description" content="Small-batch ceramics, architectural workspace tools, and everyday carry goods designed for enduring daily use.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/products.js"></script>
+  <script defer src="./js/store.js"></script>
+  <script defer src="./js/app.js"></script>
 </head>
 <body>
-    <h1>how are u ?</h1>
+  <a class="skip-link" href="#catalog">Skip to collection</a>
+
+  <div class="announcement-bar">
+    <p>Complimentary shipping on orders over $75 · Use code <strong>MORROW10</strong> for 10% off your first order</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Morrow Supply Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="7" fill="currentColor"/>
+            <path d="M7.5 19.5V8.5L14 14.5L20.5 8.5V19.5" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Morrow</span>
+          <span class="brand-sub">Supply</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <button type="button" class="nav-link is-active" data-nav-category="All">Shop All</button>
+        <button type="button" class="nav-link" data-nav-category="Workspace">Workspace</button>
+        <button type="button" class="nav-link" data-nav-category="Ceramics">Ceramics</button>
+        <button type="button" class="nav-link" data-nav-category="Carry">Carry</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-focus-btn" aria-label="Search catalog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="kbd-hint" aria-hidden="true">/</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="Open shopping bag" aria-controls="cart-drawer" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Autumn / Studio Edition</p>
+          <h1>Objects built for <em>quiet</em>, deliberate work.</h1>
+          <p class="hero-lead">
+            Thoughtfully proportioned desk architecture, hand-thrown stoneware, and vegetable-tanned carry goods crafted in small studio runs.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Explore Collection</a>
+            <button type="button" class="btn btn-ghost" id="hero-featured-btn">Quick View Bestseller</button>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Materials</dt>
+              <dd>Solid walnut, brass &amp; stoneware</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd>Free on orders over $75</dd>
+            </div>
+            <div>
+              <dt>Guarantee</dt>
+              <dd>30-day returns &amp; repair</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-frame">
+            <img
+              src="./assets/images/hero-studio.webp"
+              alt="Sunlit oak studio workbench featuring a ceramic pour-over set, brass desk lamp, linen notebook, and leather valet tray"
+              width="1200"
+              height="675"
+              loading="eager"
+            >
+            <figcaption class="hero-caption">
+              <span>Studio Bench · Kyoto &amp; Portland</span>
+              <strong>8 Small-Batch Essentials</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Curated Goods</p>
+            <h2>The Collection</h2>
+          </div>
+          <p class="results-summary" id="results-summary" aria-live="polite">Showing 8 objects</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="Filter by category">
+            <button type="button" class="pill is-active" role="tab" aria-selected="true" data-category="All">
+              All <span class="pill-count" data-count-for="All">8</span>
+            </button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-category="Workspace">
+              Workspace <span class="pill-count" data-count-for="Workspace">3</span>
+            </button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-category="Ceramics">
+              Ceramics <span class="pill-count" data-count-for="Ceramics">2</span>
+            </button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-category="Carry">
+              Carry <span class="pill-count" data-count-for="Carry">3</span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <label for="search-input" class="sr-only">Search products</label>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search objects, materials..."
+                autocomplete="off"
+              >
+              <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div class="sort-field">
+              <label for="sort-select" class="sr-only">Sort products</label>
+              <select id="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-catalog" id="empty-catalog" hidden>
+          <p class="empty-title">No objects matched your filter.</p>
+          <p class="empty-copy">Try clearing your search term or switching back to all categories.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars-section" aria-label="Studio principles">
+      <div class="container pillars-grid">
+        <article class="pillar">
+          <span class="pillar-num">01</span>
+          <h3>Honest Raw Materials</h3>
+          <p>Solid FSC American walnut, Halley Stevensons dry-waxed cotton, Grade-5 titanium, and iron-rich stoneware that age gracefully.</p>
+        </article>
+        <article class="pillar">
+          <span class="pillar-num">02</span>
+          <h3>Plastic-Free Transit</h3>
+          <p>Every order ships from our studio in molded pulp inserts and reinforced kraft paper tape—zero foam or single-use mailers.</p>
+        </article>
+        <article class="pillar">
+          <span class="pillar-num">03</span>
+          <h3>Built to Be Kept</h3>
+          <p>Standardized refills, replaceable brass fasteners, and lifetime workshop repair support keep everyday tools out of landfills.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="newsletter-section">
+      <div class="container newsletter-card">
+        <div>
+          <p class="eyebrow">Studio Dispatch</p>
+          <h2>Receive early notes on small-batch kiln &amp; workshop drops.</h2>
+          <p class="newsletter-copy">Two thoughtful letters a month. No spam, ever.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+          <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Morrow Supply</strong>
+        <p>Minimalist objects for calm workspaces and intentional daily rituals.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Demo Storefront · Promo codes: <code>MORROW10</code>, <code>CRAFT15</code></span>
+        <span>&copy; 2026 Morrow Supply. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close product details">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modal-image" src="" alt="">
+        </div>
+        <div class="modal-body">
+          <div class="modal-meta">
+            <span class="product-category" id="modal-category"></span>
+            <span class="product-rating" id="modal-rating"></span>
+          </div>
+          <h2 id="modal-title"></h2>
+          <p class="modal-price" id="modal-price"></p>
+          <p class="modal-description" id="modal-description"></p>
+
+          <div class="variant-group">
+            <span class="field-label">Finish / Colorway</span>
+            <div class="variant-pills" id="modal-variants"></div>
+          </div>
+
+          <div class="modal-purchase-row">
+            <div class="qty-stepper" aria-label="Quantity">
+              <button type="button" id="modal-qty-dec" aria-label="Decrease quantity">&minus;</button>
+              <span id="modal-qty-val">1</span>
+              <button type="button" id="modal-qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-primary modal-add-btn" id="modal-add-btn">Add to Bag</button>
+          </div>
+
+          <dl class="specs-list" id="modal-specs"></dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-title">Your Bag</h2>
+        <p class="drawer-sub" id="drawer-item-label">0 items</p>
+      </div>
+      <button type="button" class="modal-close" id="close-cart-btn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p class="shipping-text" id="shipping-text">Add $75 for complimentary shipping</p>
+      <div class="shipping-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shipping-progressbar">
+        <div class="shipping-fill" id="shipping-fill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container"></div>
+
+    <div class="drawer-footer" id="drawer-footer">
+      <form class="promo-form" id="promo-form" novalidate>
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input type="text" id="promo-input" placeholder="Promo code (try MORROW10)" autocomplete="off">
+        <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+      </form>
+      <p class="promo-feedback" id="promo-feedback" aria-live="polite"></p>
+
+      <dl class="totals-list">
+        <div>
+          <dt>Subtotal</dt>
+          <dd id="summary-subtotal">$0</dd>
+        </div>
+        <div id="summary-discount-row" hidden>
+          <dt id="summary-discount-label">Discount</dt>
+          <dd id="summary-discount" class="discount-value">-$0</dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd id="summary-shipping">$0</dd>
+        </div>
+        <div class="totals-grand">
+          <dt>Estimated Total</dt>
+          <dd id="summary-total">$0</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn btn-primary btn-block" id="open-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-card modal-card-narrow">
+      <button type="button" class="modal-close" id="checkout-close-btn" aria-label="Close checkout">&times;</button>
+
+      <div id="checkout-form-view">
+        <p class="eyebrow">Express Demo Checkout</p>
+        <h2 id="checkout-title">Shipping &amp; Payment</h2>
+        <p class="checkout-note">Simulated checkout for demonstration—no real payment is processed.</p>
+
+        <form id="checkout-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field form-field-full">
+              <label for="checkout-name">Full Name</label>
+              <input type="text" id="checkout-name" name="fullName" placeholder="Aarav Nair" required>
+              <span class="field-error" data-error-for="fullName"></span>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="checkout-email">Email</label>
+              <input type="email" id="checkout-email" name="email" placeholder="aarav@example.com" required>
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="checkout-address">Street Address</label>
+              <input type="text" id="checkout-address" name="address" placeholder="420 Oakwood Avenue, Apt 3B" required>
+              <span class="field-error" data-error-for="address"></span>
+            </div>
+            <div class="form-field">
+              <label for="checkout-city">City</label>
+              <input type="text" id="checkout-city" name="city" placeholder="Portland" required>
+              <span class="field-error" data-error-for="city"></span>
+            </div>
+            <div class="form-field">
+              <label for="checkout-postal">Postal Code</label>
+              <input type="text" id="checkout-postal" name="postalCode" placeholder="97205" required>
+              <span class="field-error" data-error-for="postalCode"></span>
+            </div>
+          </div>
+
+          <div class="checkout-summary-box">
+            <div>
+              <span id="checkout-items-count">0 items</span>
+              <strong id="checkout-total-preview">$0</strong>
+            </div>
+            <small>Complimentary carbon-neutral packaging included</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" class="checkout-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <p class="eyebrow">Order Confirmed</p>
+        <h2>Thank you for your order.</h2>
+        <p class="success-order-id">Reference: <strong id="confirmed-order-id">ORD-0000</strong></p>
+        <p class="success-copy" id="confirmed-order-copy"></p>
+        <button type="button" class="btn btn-primary" id="continue-shopping-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
